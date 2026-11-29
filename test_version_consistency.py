@@ -51,6 +51,28 @@ class TestVersionConsistency(unittest.TestCase):
     def test_package_json_name_matches(self) -> None:
         self.assertEqual(_package_json()["name"], "tiny-router")
 
+    def test_readme_badge_matches_pyproject(self) -> None:
+        """The README version badge is a version claim nothing reads.
+
+        It sat at 0.9.1 through four releases for the same reason
+        `package.json` sat at 0.2.0: no build, workflow or test consumed it.
+        A version stated in a file that is rendered to every visitor is the
+        version most people will believe.
+        """
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        declared = set(
+            re.findall(
+                r"badge/version-(\d+\.\d+\.\d+)-",
+                readme,
+            )
+        )
+        self.assertTrue(declared, "README.md has no version badge to check")
+        self.assertEqual(
+            declared,
+            {_pyproject_version()},
+            "README version badge disagrees with pyproject.toml: %s" % sorted(declared),
+        )
+
     def test_changelog_documents_the_shipped_version(self) -> None:
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         version = _pyproject_version()

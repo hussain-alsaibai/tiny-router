@@ -2,6 +2,22 @@
 
 All notable changes to tiny-router are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.6] - 2026-11-29
+
+### Docs
+
+- **The README version badge said 0.9.1 through four releases.** `package.json`
+  drifted the same way (0.2.0 against 0.7.5) and `test_version_consistency.py`
+  was written to stop it — but the test only knew about `pyproject.toml`,
+  `__version__`, `package.json` and `CHANGELOG.md`. The badge is rendered to
+  every visitor of the repository and nothing read it. A test now compares it
+  to `pyproject.toml`, and it fails on the old badge.
+
+  The general shape: a version-consistency test enforces exactly the list of
+  surfaces someone thought of. The surface most people actually read is the
+  one on the rendered page, and it is the easiest to forget because no build
+  consumes it.
+
 ## [0.9.5] - 2026-11-25
 
 ### Security
