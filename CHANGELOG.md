@@ -2,6 +2,11 @@
 
 All notable changes to tiny-router are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.7] - 2026-12-05
+
+### Fixed
+- **Security**: Fixed a path traversal vulnerability in `StaticRoute`. Sibling directories whose names shared the root's name prefix (e.g., `public` and `public-private`) were previously accessible via `../`. The containment check now correctly pins to the path separator.
+
 ## [0.9.6] - 2026-11-29
 
 ### Docs

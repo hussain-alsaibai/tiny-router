@@ -979,8 +979,8 @@ class Router:
                             return self._serve_file(idx_path)
                     return Response({"error": "directory listing not supported"}, status=404)
                 # Path traversal protection
-                full_path = os.path.normpath(os.path.join(directory, rel_path))
-                if not full_path.startswith(directory):
+                full_path = os.path.realpath(os.path.join(directory, rel_path))
+                if not (full_path == directory or full_path.startswith(directory + os.sep)):
                     return Response({"error": "forbidden"}, status=403)
                 if not os.path.isfile(full_path):
                     return Response({"error": "file not found"}, status=404)
