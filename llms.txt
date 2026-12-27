@@ -10,6 +10,7 @@
 - **Dependencies:** 0
 - **Repo:** https://github.com/hussain-alsaibai/tiny-router
 - **License:** MIT
+- **Install:** `pip install https://github.com/hussain-alsaibai/tiny-router/releases/download/v0.9.7/tiny_router-0.9.7-py3-none-any.whl`
 
 ## What it solves
 Single-file HTTP routing for Python services where adding FastAPI/Starlette

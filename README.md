@@ -90,7 +90,9 @@ if __name__ == "__main__":
 
 ```bash
 # From GitHub (recommended -- not yet on PyPI)
-pip install git+https://github.com/hussain-alsaibai/tiny-router.git
+pip install https://github.com/hussain-alsaibai/tiny-router/releases/download/v0.9.7/tiny_router-0.9.7-py3-none-any.whl
+# or, from source (needs git + a build step):
+# pip install git+https://github.com/hussain-alsaibai/tiny-router.git
 ```
 
 Or just copy `tiny_router.py` into your project — it's a single file with zero
